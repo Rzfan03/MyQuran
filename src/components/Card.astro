@@ -1,0 +1,29 @@
+---
+const { 
+    id, 
+    name,
+    nameAr,
+    nameEn,
+    nameId,
+    numberOfAyat,
+    numberOfSurah,
+    place,
+    type,
+     audio
+      } = Astro.props;
+---
+
+
+<div class="h-fit mt-5  bg-gray-100 border-2 rounded-md border-gray-200 shadow p-5 max-w">
+    <div class="flex max-md:flex-col max-md:items-start justify-between items-center gap-8">
+       <div id={id}>
+         <p class="text-xs">{id}</p>
+        <h1 class="text-lg font-bold text-teal-600">{name} {nameEn} {nameId} {nameAr}</h1>
+        <p class="text-sm text-gray-700">{numberOfSurah}</p>
+        <p class="text-sm text-gray-700">{numberOfAyat}</p>
+        <p class="text-sm">{place}</p>
+        <p class="text-sm">{type}</p>
+       </div>
+        <audio class="bg-transparent" src={audio} controls>Audio</audio>
+    </div>
+</div>

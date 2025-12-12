@@ -1,0 +1,40 @@
+---
+import '../global.css';
+import Card from "../components/Card.astro";
+
+const api = await fetch('https://raw.githubusercontent.com/penggguna/QuranJSON/master/quran.json');
+const datas = await api.json();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MyQuran</title>
+</head>
+<body>
+	<section class="h-120 max-md:h-90 w-full bg-teal-500 rounded-b-4xl text-wrap flex flex-col justify-center items-center shadow-lg mb-5">
+		<h1 class="text-7xl font-bold text-white text-center mt-10 max-md:text-4xl">MyQuran</h1>
+		<p class="text-white text-center mt-2 mb-10 max-md:text-sm text-2xl">Aplikasi Quran Sederhana Menggunakan Astro</p>
+		<div class="flex gap-4">
+			<a href="https://github.com/penggguna/QuranJSON" class="hover:underline text-white">API</a>
+			<a href="https://github.com/Rzfan03" class="hover:underline text-white">My Github</a>
+		</div>
+	</section>
+	<div class="grid grid-cols-1 gap-2 mb-5 mx-5">
+		{datas.map((quran:any) => (
+			<Card 
+				id={quran.id} 
+				name={quran.name} 
+				nameAr={quran.name_translations.ar} 
+				numberOfAyat={`Jumlah Ayat : ${quran.number_of_ayah} ayat`}
+				numberOfSurah={`Surah ke-${quran.number_of_surah} `}
+				audio={quran.recitation}
+			/>
+		))}
+
+	</div>
+	
+</body>
+</html>
